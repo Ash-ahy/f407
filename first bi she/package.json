@@ -1,0 +1,16 @@
+{
+  "name": "smart-home-monitor",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "mqtt": "node mqtt2json.js",
+  },
+  "dependencies": {
+    "axios": "^1.9.0",
+    "body-parser": "^2.2.0",
+    "express": "^5.1.0",
+    "mqtt": "^5.14.0",
+    "mongoose": "^8.6.0",
+    "path": "^0.12.7"
+  }
+}

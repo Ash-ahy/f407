@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>智能家庭环境监控系统</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1><span class="material-icons" style="vertical-align:middle;">home</span> 智能家庭环境监控系统</h1>
+    <div id="now-time"></div>
+  </header>
+  <section class="control-panel">
+    <div class="panel-group">
+      <div class="control-group">
+        <div class="group-title"><span class="material-icons">lightbulb</span> LED 控制</div>
+        <button class="led-btn" id="led-mode-btn" onclick="toggleLedMode()">LED自动</button>
+        <button class="led-btn" id="led-on-btn" onclick="controlLED('on')" disabled><span class="material-icons">lightbulb</span> LED开</button>
+        <button class="led-btn" id="led-off-btn" onclick="controlLED('off')" disabled><span class="material-icons">lightbulb_outline</span> LED关</button>
+      </div>
+      <div class="control-group">
+        <div class="group-title"><span class="material-icons">volume_up</span> 蜂鸣器控制</div>
+        <button class="led-btn" id="buzzer-mode-btn" onclick="toggleBuzzerMode()">蜂鸣器自动</button>
+        <button class="led-btn" id="buzzer-on-btn" onclick="controlBuzzer('on')" disabled><span class="material-icons">volume_up</span> 蜂鸣器开</button>
+        <button class="led-btn" id="buzzer-off-btn" onclick="controlBuzzer('off')" disabled><span class="material-icons">volume_off</span> 蜂鸣器关</button>
+      </div>
+      <div class="control-group">
+        <div class="group-title"><span class="material-icons">toys</span> 空调（步进电机）</div>
+        <button class="led-btn" id="ac-toggle-btn" onclick="toggleAC()"><span class="material-icons">power_settings_new</span> 打开空调</button>
+        <div style="margin-top:6px; font-size:14px; color:#555;">当前状态：<span id="ac-state">--</span></div>
+      </div>
+      <div class="control-group">
+        <div class="group-title"><span class="material-icons">monitor</span> 屏幕控制</div>
+        <button class="led-btn" id="screen-toggle-btn" onclick="toggleScreen()"><span class="material-icons">power_settings_new</span> 打开屏幕</button>
+        <div style="margin-top:6px; font-size:14px; color:#555;">当前状态：<span id="screen-state">--</span></div>
+      </div>
+    </div>
+    <div class="alarm-panel">
+      <label for="alarm-time" style="font-weight:bold;"><span class="material-icons">alarm</span> 设置闹铃</label>
+      <input type="time" id="alarm-time" class="alarm-input">
+      <button class="led-btn" id="alarm-set-btn" onclick="setAlarm()">设置</button>
+      <button class="led-btn" id="alarm-cancel-btn" onclick="cancelAlarm()">取消</button>
+      <span id="alarm-status" class="alarm-status">未设置</span>
+    </div>
+    <button class="led-btn" onclick="exportData()"><span class="material-icons">download</span> 导出历史数据</button>
+  </section>
+  <main>
+    <section class="current">
+      <div class="card-group">
+        <div class="card" id="sensor-card">
+          <h2>设备状态</h2>
+          <div id="sensor-status" class="value">--</div>
+        </div>
+        <div class="card" id="temp-card">
+          <h2>温度</h2>
+          <div id="temp" class="value">-- °C</div>
+          <div class="time-label">更新时间：<span id="temp-time">--:--:--</span></div>
+        </div>
+        <div class="card" id="humi-card">
+          <h2>湿度</h2>
+          <div id="humi" class="value">-- %</div>
+          <div class="time-label">更新时间：<span id="humi-time">--:--:--</span></div>
+        </div>
+        <div class="card" id="light-card">
+          <h2>光照</h2>
+          <div id="light" class="value">--</div>
+        </div>
+        <div class="card" id="score-card">
+          <h2>环境评分</h2>
+          <div id="score" class="value">--</div>
+        </div>
+        <div class="card" id="buzzer-card">
+          <h2>蜂鸣器</h2>
+          <div id="buzzer" class="value">--</div>
+        </div>
+      </div>
+      <div class="card alert-card" id="alert" style="display:none;">
+        <span class="material-icons" style="color:red;font-size:2em;">warning</span>
+        <h2>报警</h2>
+        <div id="alert-msg"></div>
+      </div>
+    </section>
+    <section>
+      <canvas id="historyChart" style="height:300px;"></canvas>
+    </section>
+  </main>
+  <footer>
+    <div>© 2025 智能家庭环境监控系统 | Powered by RT-Thread & Node.js</div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
